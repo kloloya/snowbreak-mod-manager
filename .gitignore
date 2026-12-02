@@ -1,0 +1,12 @@
+﻿# 编译产物
+*.exe
+*.pdb
+bin/
+obj/
+
+# 字体（体积大，单独分发）
+*.ttf
+
+# 系统
+Thumbs.db
+desktop.ini
