@@ -394,10 +394,12 @@ class ModManager : Form
     static Image LoadBackground()
     {
         var dirs = new[] { @"D:\尘白mod\_管理器", Path.GetDirectoryName(Application.ExecutablePath) };
+        var subs = new[] { "", "assets" };
         foreach (var n in new[] { "bg.png", "bg.jpg", "bg.jpeg", "背景.png", "背景.jpg" })
         foreach (var dir in dirs)
+        foreach (var sub in subs)
         {
-            var p = Path.Combine(dir, n);
+            var p = Path.Combine(dir, sub, n);
             if (!File.Exists(p)) continue;
             try
             {
