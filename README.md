@@ -1,6 +1,8 @@
 # 尘白 mod 管理器
 
 尘白禁区（SnowBreak）单机 / 私服环境的 mod 管理工具。WinForms 单文件，无安装、无依赖。
+其实并非开箱直用咳咳咳
+> 首次使用要修改源码中的两个路径（见「路径配置」），重新编译
 
 > 作者：[@kloloya](https://github.com/kloloya)
 
@@ -127,6 +129,8 @@ const string ModsDir  = @"D:\尘白禁区PC单机版\SnowBreakS1\Game\Content\Pa
 
 - 纯本地工具，不联网、不注入、不改游戏本体
 - 仅供个人整理 mod 使用
+- 字体不随仓库分发，记得自己找，这个拉下来是微软雅黑
+- 
 
 ---
 
