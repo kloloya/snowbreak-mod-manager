@@ -503,7 +503,7 @@ class ModManager : Form
 
     void BuildColumns()
     {
-        AddLabel("角色", 18, 70);
+        AddLabel("角色", 18, 74);
         AddBtn("编辑角色名", 96, 57, 92, 24, false, (s, e) =>
         {
             try
@@ -514,27 +514,41 @@ class ModManager : Form
             }
             catch (Exception ex) { Log("打开对照表失败: " + ex.Message); }
         });
-        AddLabel("可选的套", 196, 70);
-        AddLabel("已装 mods（勾选=启用）", 464, 70);
+        AddLabel("可选的套", 196, 74);
+        AddLabel("已装 mods", 712, 76);
 
-        charList = MakeList(18, 96, 170, 420);
+        charList = MakeList(18, 104, 170, 412);
         charList.SelectedIndexChanged += (s, e) => LoadSets();
         Controls.Add(charList);
 
-        setList = MakeList(196, 96, 260, 420);
+        setList = MakeList(196, 104, 260, 412);
         setList.SelectionMode = SelectionMode.MultiExtended;
         setList.SelectedIndexChanged += (s, e) => ShowPreview();
         setList.DoubleClick += (s, e) => ApplyOutfit();
         Controls.Add(setList);
 
         modList = new CheckedListBox();
-        modList.Location = new Point(464, 96);
-        modList.Size = new Size(380, 420);
+        modList.Location = new Point(464, 104);
+        modList.Size = new Size(380, 412);
         modList.BackColor = T.Panel;
         modList.ForeColor = T.Text;
         modList.BorderStyle = BorderStyle.None;
         modList.Font = T.F9;
         modList.CheckOnClick = true;
+
+        var tip = new ToolTip();
+        tip.AutoPopDelay = 8000;
+        tip.InitialDelay = 350;
+        setList.MouseMove += (ss, ee) =>
+        {
+            int i = setList.IndexFromPoint(ee.Location);
+            if (i >= 0) tip.SetToolTip(setList, setList.Items[i].ToString());
+        };
+        modList.MouseMove += (ss, ee) =>
+        {
+            int i = modList.IndexFromPoint(ee.Location);
+            if (i >= 0) tip.SetToolTip(modList, modList.Items[i].ToString());
+        };
         modList.ItemHeight = 26;
         modList.DrawMode = DrawMode.OwnerDrawFixed;
         modList.DrawItem += (ss, ee) =>
@@ -559,17 +573,17 @@ class ModManager : Form
         Controls.Add(modList);
 
         search = new TextBox();
-        search.Location = new Point(464, 522);
-        search.Size = new Size(300, 24);
+        search.Location = new Point(464, 74);
+        search.Size = new Size(240, 24);
         search.BackColor = T.Panel2;
         search.ForeColor = T.Text;
         search.BorderStyle = BorderStyle.FixedSingle;
         search.TextChanged += (s, e) => FilterMods();
         Controls.Add(search);
 
-        infoChar = MakeInfo(18, 522, 170);
-        infoSet = MakeInfo(196, 522, 260);
-        infoMods = MakeInfo(854, 96, 368);
+        infoChar = MakeInfo(18, 520, 170);
+        infoSet = MakeInfo(196, 520, 260);
+        infoMods = MakeInfo(854, 76, 366);
 
         BuildContextMenus();
     }
@@ -699,9 +713,9 @@ class ModManager : Form
         log.Multiline = true;
         log.ReadOnly = true;
         log.ScrollBars = ScrollBars.Vertical;
-        log.Location = new Point(18, 624);
-        log.Size = new Size(1204, 30);
-        log.BackColor = T.Panel;
+        log.Location = new Point(18, 630);
+        log.Size = new Size(1204, 22);
+        log.BackColor = T.Panel2;
         log.ForeColor = T.Muted;
         log.BorderStyle = BorderStyle.None;
         log.Font = new Font("Consolas", 8.5F);
