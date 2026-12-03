@@ -524,6 +524,7 @@ class ModManager : Form
         setList = MakeList(196, 96, 260, 420);
         setList.SelectionMode = SelectionMode.MultiExtended;
         setList.SelectedIndexChanged += (s, e) => ShowPreview();
+        setList.DoubleClick += (s, e) => ApplyOutfit();
         Controls.Add(setList);
 
         modList = new CheckedListBox();
