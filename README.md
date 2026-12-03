@@ -1,10 +1,12 @@
-# 尘白 mod 管理器
+﻿# 尘白 mod 管理器
 
 尘白禁区（SnowBreak）单机 / 私服环境的 mod 管理工具。WinForms 单文件，无安装、无依赖。
 其实并非开箱直用咳咳咳
 > 首次使用要修改源码中的两个路径（见「路径配置」），重新编译
 
 > 作者：[@kloloya](https://github.com/kloloya)
+
+![界面](assets/screenshot.png)
 
 ---
 
