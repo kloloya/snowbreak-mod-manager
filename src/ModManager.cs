@@ -1185,6 +1185,21 @@ class ModManager : Form
 
     readonly Random rnd = new Random();
 
+    bool IsDormOnly(SetInfo set)
+    {
+        if (System.Text.RegularExpressions.Regex.IsMatch(set.Name, @"(?i)宿舍|dorm|house")) return true;
+        bool nameLooksNude = System.Text.RegularExpressions.Regex.IsMatch(set.Name, @"(?i)nude|semi|topless|裸");
+        if (!nameLooksNude) return false;
+        foreach (var pak in set.Paks)
+        {
+            var full = Path.Combine(ModsDir, pak);
+            if (!File.Exists(full)) full += ".dis";
+            if (!File.Exists(full)) continue;
+            foreach (var a in PakIndex.Assets(full))
+                if (a.IndexOf("_h_body01", StringComparison.OrdinalIgnoreCase) >= 0) return true;
+        }
+        return false;
+    }
     void RandomizeCharacter(bool all)
     {
         var targets = new List<CharItem>();
@@ -1219,8 +1234,14 @@ class ModManager : Form
             }
 
             var sets = GetSets(ci.Folder);
-            var pool = sets.Where(x => !x.Anim && x.Paks.Any(p =>
-                File.Exists(Path.Combine(ModsDir, p)) || File.Exists(Path.Combine(ModsDir, p + ".dis")))).ToList();
+            int skippedDorm = 0;
+            var pool = sets.Where(x =>
+            {
+                if (x.Anim) return false;
+                if (!x.Paks.Any(p => File.Exists(Path.Combine(ModsDir, p)) || File.Exists(Path.Combine(ModsDir, p + ".dis")))) return false;
+                if (IsDormOnly(x)) { skippedDorm++; return false; }
+                return true;
+            }).ToList();
             if (pool.Count == 0) continue;
 
             var pick = pool[rnd.Next(pool.Count)];
@@ -1240,7 +1261,7 @@ class ModManager : Form
                 }
             }
             chars++;
-            pickLog.Add(ci.Display + " → " + pick.Name);
+            pickLog.Add(ci.Display + " → " + pick.Name + (skippedDorm > 0 ? "  (跳过宿舍裸皮 " + skippedDorm + " 个)" : ""));
         }
         Log("随机换装 " + chars + " 个角色");
         foreach (var l in pickLog.Take(30)) Log("   " + l);
