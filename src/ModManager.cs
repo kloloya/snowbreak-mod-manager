@@ -1259,6 +1259,7 @@ class ModManager : Form
                 }
             }
             chars++;
+            AutoAvoid(pick.Paks);
             pickLog.Add(ci.Display + " → " + pick.Name + (skippedDorm > 0 ? "  (跳过宿舍裸皮 " + skippedDorm + " 个)" : ""));
         }
         Log("随机换装 " + chars + " 个角色");
