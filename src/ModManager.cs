@@ -1188,8 +1188,6 @@ class ModManager : Form
     bool IsDormOnly(SetInfo set)
     {
         if (System.Text.RegularExpressions.Regex.IsMatch(set.Name, @"(?i)宿舍|dorm|house")) return true;
-        bool nameLooksNude = System.Text.RegularExpressions.Regex.IsMatch(set.Name, @"(?i)nude|semi|topless|裸");
-        if (!nameLooksNude) return false;
         foreach (var pak in set.Paks)
         {
             var full = Path.Combine(ModsDir, pak);
